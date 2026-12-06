@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-engine"
+version = "0.1.0"
+description = "A modular Python chess engine with custom Minimax/Alpha-Beta AI and Pygame GUI."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "python-chess>=1.999",
+    "pygame>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
